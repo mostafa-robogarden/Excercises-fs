@@ -1,0 +1,28 @@
+npm install -g @ionic/cli
+ionic start app-name blank --type=angular
+cd app-name
+npm install @capacitor/core @capacitor/cli --save
+ionic integrations enable capacitor
+npm install @capacitor/android
+npm install @capacitor/ios
+npx cap add android
+npx cap add ios
+npm install capacitor-email-composer
+npm install capacitor-native-settings
+npm install @capacitor/local-notifications
+npm install capacitor-call-number
+npm install @byteowls/capacitor-sms
+npm install capacitor-community-contacts
+npm install @capacitor/camera
+npm install @capacitor/share
+npm install @capacitor/filesystem
+ionic cordova plugin add cordova-plugin-streaming-media   
+npm i cordova-plugin-streaming-media
+npm i @awesome-cordova-plugins/core  
+npm i @awesome-cordova-plugins/streaming-media       
+ionic generate page components/compose-email
+ionic generate service services/notification
+ionic build
+npx cap copy android
+npx cap sync android
+npx cap open android

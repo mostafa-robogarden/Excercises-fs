@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Compose Email</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding height">
+  <ion-button expand="full" (click)="sendEmail()">Send Email</ion-button>
+  <ion-button fill="outline" expand="full" (click)="openNativeSettings()"class="ion-margin-top">Open Native Settings</ion-button>
+  <ion-button (click)="notifyNow()">Notify in 5s</ion-button>
+  <ion-button (click)="notifyScheduled()">Daily Reminder</ion-button><br>
+  <ion-label position="stacked">Phone Number</ion-label><br>
+  <input [(ngModel)]="smsNumber" placeholder="+1234567890" type="tel"><br>
+  <ion-label position="stacked">Message</ion-label><br>
+  <textarea [(ngModel)]="smsText" placeholder="Your message here..."></textarea><br>
+  <ion-label position="stacked">Phone Number</ion-label><br>
+  <input [(ngModel)]="callNumber" type="tel"><br>
+  <ion-button expand="full" class="ion-margin-top" (click)="sendSms([smsNumber], smsText)" [disabled]="!smsNumber || !smsText">Send SMS</ion-button>
+  <ion-button expand="full" (click)="call(callNumber)">Call</ion-button>
+  <ion-button expand="full" (click)="takePhoto()">📷 Take Photo</ion-button>
+  <div *ngIf="photo" class="photo-preview">
+    <img [src]="photo" alt="Captured photo" />
+  </div>
+  <ion-button expand="block" (click)="share()">
+    📤 Share Something
+  </ion-button>
+  <ion-button expand="block" (click)="writeFile()">
+    💾 Write File
+  </ion-button>
+  <ion-button expand="block" (click)="readFile()">
+    📖 Read File
+  </ion-button>
+  <div *ngIf="fileContent">
+    <h2>File Contents:</h2>
+    <pre>{{ fileContent }}</pre>
+  </div>
+  <ion-button expand="block" (click)="playVideo()">
+    ▶️ Play Remote Video
+  </ion-button>
+  <ion-button expand="block" (click)="playAudio()">
+    🔊 Play Remote Audio
+  </ion-button>
+</ion-content>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Home</title>
+        <link rel="stylesheet" href="styleTest.css">
+        <script src="login.js"></script>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>Welcome To My Website</h1>
+            </div>
+            <!--navbar area-->
+            <div class="headings">
+                <a href="index.html" class="item">Home</a>
+                <a href="about.html" class="item">About</a>
+            </div>
+            <div class="form">
+                <form id="login" name="login" onsubmit="Submit(this)">
+                    <label for="username">Username: </label>
+                    <input id="username" required type="text" name="usrname" placeholder="Username...">
+                    <span id="usrname-error" class="error">Invalid Username</span>
+                    <label for="pass">Password: </label>
+                    <input id="pass" required type="password" name="password" placeholder="Password...">
+                    <span id="pass-error" class="error">Invalid Password</span>
+                    <input name="showpass" type="checkbox" id="show" onclick="ShowPassword()">
+                    <label for="show">Show Password</label>
+                    <input id="submit" type="submit" value="Submit">
+                    <a href="forgotPassword.html" class="link">Forget Password?</a>
+                    <a href="signUp.html" class="link">Don't have an account? Create one</a>
+                </form>
+            </div>
+        </div>
+        <script>
+            function Submit(form) {
+                //const obj = {username: form.username.value, password: form.password.value};
+                //console.log(document.forms['login'].username.value);
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('pass').value;
+                let error = false;
+                //debugger;
+                if(!username || username === '') {
+                    document.getElementById('usrname-error').style.display = 'block';
+                    error = true;
+                }
+                else
+                    document.getElementById('usrname-error').style.display = 'none';
+                if(password === null || password === '' || password === undefined) {
+                    document.getElementById('pass-error').style.display = 'block';
+                    error = true;
+                }
+                else
+                    document.getElementById('pass-error').style.display = 'none';
+                if(error)
+                    return;
+                const formInput = {username : username, password : password};
+                const permission = Login(formInput);
+                console.log(document.getElementsByClassName('header')[0].innerHTML);
+                const header = document.getElementsByClassName('header')[0].innerHTML += '<h1>Hello</h1>'
+                if(permission) {
+                    alert('Welcome ' + username);
+                   // window.location.href = 'home.html';
+                }
+            }
+            function ShowPassword() {
+                const isChecked = document.getElementById('show').checked;
+                let paswordInput = document.getElementById('pass');
+                if(isChecked)
+                    paswordInput.type = 'text';
+                else
+                    paswordInput.type = 'password';
+            }
+        </script>
+    </body>
+</html>

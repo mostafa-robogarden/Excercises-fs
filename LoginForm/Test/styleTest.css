@@ -1,0 +1,95 @@
+input[type = text], input[type = password], input[type = email] {
+    width: 50%;
+    border-color: #112d5c;
+    border-style: solid;
+    margin: 20px;
+    padding: 11px;
+    border-radius: 14px;
+    /*border: 2px solid yellow;*/
+    display: block;
+    opacity: 0.5;
+}
+.form {
+    margin: 10px;
+    padding: 10px;
+    border-radius: 14px;
+}
+input[type = submit]:hover {
+    background-color: #6d8dc7;
+}
+input[type = button], [type = submit] {
+    background-color: #112d5c;
+    border: none;
+    color: #f2f2f2;
+    border-radius: 14px;
+    margin: 20px;
+    padding-top: 11px;
+    padding-bottom: 12px;
+    cursor: pointer;
+    width: 50%;
+    display: block;
+}
+.header {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: antiquewhite;
+    text-align: center;
+}
+.headings {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 20px;
+    background-color: black;
+    border-radius: 14px;
+    padding: 13px;
+}
+.item {
+    color: antiquewhite;
+    margin: 20px;
+    cursor: pointer;
+}
+.item:visited {
+    color: antiquewhite;
+}
+.item:hover {
+    color: #948a70;
+}
+.link {
+    cursor: pointer;
+    color: #112d5c;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 14px;
+    margin: 20px;
+    display: block;
+}
+.link:hover {
+    color: #6d8dc7;
+}
+label {
+    margin: 20px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 20px;
+    color: #8aa6d8;
+}
+html {
+    height: 100%;
+}
+body {
+    background-image: url('resources/images/cute.jpg');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+p {
+    background-color: rgb(250,235,215, 0.5);
+    color: black;
+    margin: 20px;
+    border-radius: 14px;
+    font-size: 37px;
+}
+input[type = checkbox] {
+    margin-left: 22px;
+}
+.error {
+    color: red;
+    display: none;
+    margin-left: 20px;
+}

@@ -1,0 +1,6 @@
+To get the date
+    const date = new Date();
+    //then get only the hours and minutes
+Make sure the chat screen has the same diferrent colors(current time => sender name => message itself)
+Create a clear button to clear the chat screen
+Create a send button to print the message on screen

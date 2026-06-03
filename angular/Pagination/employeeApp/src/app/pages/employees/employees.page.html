@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Employee List</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row>
+      <ion-col size="3"><strong>ID</strong></ion-col>
+      <ion-col size="4"><strong>Name</strong></ion-col>
+      <ion-col size="5"><strong>Department</strong></ion-col>
+    </ion-row>
+    <ion-row *ngFor="let employee of employees">
+      <ion-col size="3">{{ employee.id }}</ion-col>
+      <ion-col size="4">{{ employee.name }}</ion-col>
+      <ion-col size="5">{{ employee.department }}</ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-footer>
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-button [disabled]="page === 1" (click)="changePage(page - 1)">Previous</ion-button>
+      </ion-buttons>
+      <ion-title>Page {{ page }}</ion-title>
+      <ion-buttons slot="end">
+        <ion-button [disabled]="employees.length < pageSize" (click)="changePage(page + 1)">Next</ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-footer>
+</ion-content>
